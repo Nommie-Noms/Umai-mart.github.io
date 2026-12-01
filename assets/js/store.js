@@ -42,7 +42,7 @@
     try {if(navigator.clipboard && navigator.clipboard.writeText){await navigator.clipboard.writeText(text);return true;}}catch(error){}
     var active=document.activeElement,field=node('textarea');field.value=text;field.style.position='fixed';field.style.opacity='0';field.setAttribute('aria-label','Shopping list to copy');($('basket-overlay').hidden?document.body:$('basket-dialog')).appendChild(field);field.focus();field.select();var success=false;try{success=document.execCommand('copy');}catch(error){}field.remove();if(active && active.focus)active.focus();return success;
   }
-  $('copy-basket').onclick=async function(){var lines=['Umai Mart shopping list (not a placed order)'],sum=0;Object.keys(cart).forEach(function(id){var p=byId[id];sum+=p.price*cart[id];lines.push(cart[id]+' × '+p.name+' — '+money(p.price*cart[id]));});lines.push('Items subtotal: '+money(sum));lines.push(config.sampleMenu?'Sample prices. Delivery fee not included.':'Prices. Delivery fee not included.');toast(await copy(lines.join('\n'))?'Shopping list copied. No order has been placed.':'Copy is unavailable in this browser. Your list is shown in the basket.');};
+  $('copy-basket').onclick=async function(){var lines=['Umai Mart shopping list (not a placed order)'],sum=0;Object.keys(cart).forEach(function(id){var p=byId[id];sum+=p.price*cart[id];lines.push(cart[id]+' × '+p.name+' — '+money(p.price*cart[id]));});lines.push('Items subtotal: '+money(sum));lines.push(config.sampleMenu?'Sample prices. Collection has no delivery fee.':'Prices. Collection has no delivery fee.');toast(await copy(lines.join('\n'))?'Shopping list copied. No order has been placed.':'Copy is unavailable in this browser. Your list is shown in the basket.');};
   function renderFilters(){
     var categories=['All'];products.forEach(function(p){if(p.category && !categories.includes(p.category))categories.push(p.category);});
     if(!categories.includes(filter))filter='All';var container=$('category-filters');container.textContent='';
@@ -56,16 +56,16 @@
     if(event.key==='Tab' && !$('basket-overlay').hidden){var focusable=Array.from($('basket-dialog').querySelectorAll('button:not([disabled]),a[href],textarea')),first=focusable[0],last=focusable[focusable.length-1];if(event.shiftKey && document.activeElement===first){event.preventDefault();last.focus();}else if(!event.shiftKey && document.activeElement===last){event.preventDefault();first.focus();}}
   });
   window.addEventListener('storage',function(event){if(event.key===storageKey){cart=readCart();renderBasket();}});
-  if(config.location)$('location-text').textContent=config.location;if(config.hours)$('hours-text').textContent=config.hours;if(config.deliveryNote)$('delivery-note').textContent=config.deliveryNote;
+  if(config.location)$('location-text').textContent=config.location;if(config.hours)$('hours-text').textContent=config.hours;$('delivery-note').textContent='Sign in to pre-book your order for collection, choose a collection time or book a parcel to leave at Umai Mart for collection.';
   var contactNumber=$('copy-phone').getAttribute('data-phone') || config.phone;if(contactNumber){var phone=$('copy-phone');phone.disabled=false;phone.textContent=contactNumber;phone.onclick=async function(){toast(await copy(contactNumber)?'Phone number copied.':'Copy is unavailable in this browser.');};}
-  if(!config.sampleMenu){$('sample-label').textContent='ALL PRICES · $';$('menu-notice').textContent='Save a shopping list and confirm live prices in the delivery portal.';}
+  if(!config.sampleMenu){$('sample-label').textContent='ALL PRICES · $';$('menu-notice').textContent='Save a shopping list and confirm live prices in the collection portal.';}
   cart=readCart();renderFilters();renderProducts();renderBasket();
   // A separate Umai Mart backend is optional until configured. Never contact Quill & Ink.
   var backend=window.PORTAL_CONFIG;
   if(backend && /^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(backend.supabaseUrl || '') && backend.supabasePublishableKey && backend.supabaseUrl.indexOf('bbkrfeoglhwtuqdexkpu')===-1){
    Promise.all(['store_products?available=eq.true&select=*','store_settings?select=*'].map(function(path){return fetch(backend.supabaseUrl+'/rest/v1/'+path,{headers:{apikey:backend.supabasePublishableKey}}).then(function(response){if(!response.ok)throw new Error('Live menu unavailable');return response.json();});})).then(function(result){
     products=result[0].map(function(p){return Object.assign({},p,{art:p.illustration,label:p.stock===0?'Sold out':''});});byId={};products.forEach(function(p){byId[p.id]=p;});cart=readCart();renderFilters();renderProducts();renderBasket();
-    if(result[1][0]){config.sampleMenu=result[1][0].sample_menu;$('sample-label').textContent=config.sampleMenu?'SAMPLE MENU · $':'ALL PRICES · $';$('menu-notice').textContent=result[1][0].ordering_enabled?'Confirm your delivery details and final total in the portal.':'New delivery and parcel bookings are paused.';}
-   }).catch(function(){$('menu-notice').textContent='The live menu could not load. This is the sample range; confirm availability in the delivery portal.';});
+    if(result[1][0]){config.sampleMenu=result[1][0].sample_menu;$('sample-label').textContent=config.sampleMenu?'SAMPLE MENU · $':'ALL PRICES · $';$('menu-notice').textContent=result[1][0].ordering_enabled?'Choose a collection time and confirm your total in the portal.':'New collection orders and parcel bookings are paused.';}
+   }).catch(function(){$('menu-notice').textContent='The live menu could not load. This is the sample range; confirm availability in the collection portal.';});
   }
 }());

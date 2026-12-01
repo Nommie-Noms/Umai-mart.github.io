@@ -200,7 +200,7 @@
    hide('staff-recovery',!(permitted && administrator));
    hide('account-deletion',!(permitted && administrator && !staffIds.includes(selected)));
    text('delete-target','Selected account: @'+(usernames[selected] || ''));
-   text('management-note',!selected?(administrator?'Select an account to manage shared access, assignments, recovery or deletion.':'Use the delivery queue for your assigned customers.'):staffIds.includes(selected)?(administrator?'This is a staff account. Recovery is available; deletion is protected.':'Only an administrator can recover this staff account.'):(administrator?'Shared account access, assignments, recovery and deletion are available for this customer.':'Use the delivery queue for this customer. Account recovery and deletion require an administrator.'));
+   text('management-note',!selected?(administrator?'Select an account to manage shared access, assignments, recovery or deletion.':'Use the order queue for your assigned customers.'):staffIds.includes(selected)?(administrator?'This is a staff account. Recovery is available; deletion is protected.':'Only an administrator can recover this staff account.'):(administrator?'Shared account access, assignments, recovery and deletion are available for this customer.':'Use the order queue for this customer. Account recovery and deletion require an administrator.'));
    if(accountTypes[selected]==='employee' && !staffIds.includes(selected))text('management-note','This is an employee login. Select a business owner to add this employee to that business. Administrators can upgrade this login to a business owner, recover it or delete it.');
    if(false && packageAllowed){
     var service=check(await client.from('client_services').select('package_name,monthly_cost,contract_url,documentation_url').eq('client_id',requested).maybeSingle());
@@ -223,11 +223,11 @@
   var employeeSelected=staff && accountTypes[selected]==='employee';
   hide('client-content',ownAdministrator || employeeSelected);hide('administrator-home-note',!(ownAdministrator || employeeSelected));
   if(employeeSelected)text('administrator-home-note','This employee\'s private administrator discussion is below. Select a business owner to view its package and business discussion.');
-  if(ownAdministrator)text('administrator-home-note','Use the delivery queue above for orders and parcel collections. Store Management contains stock, assignments and announcements. Select a customer below for their delivery discussion.');
+  if(ownAdministrator)text('administrator-home-note','Use the order queue above for orders and parcel collections. Store Management contains stock, assignments and announcements. Select a customer below for their collection discussion.');
   clearPackage();$('messages').textContent='';
   if(ownAdministrator || employeeSelected)return;
   text('package-eyebrow',selected===user.id?'YOUR CURRENT PACKAGE':'CURRENT CLIENT PACKAGE');
-  text('conversation-title','Delivery discussion'+(selected!==user.id?' — '+(names[selected] || 'business'):''));
+  text('conversation-title','Collection discussion'+(selected!==user.id?' — '+(names[selected] || 'business'):''));
   $('package-name').textContent='Loading…';
   var results=await Promise.all([
    Promise.resolve({data:null,error:null}),
