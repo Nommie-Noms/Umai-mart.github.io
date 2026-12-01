@@ -1,22 +1,17 @@
 <!DOCTYPE html>
-<html lang="en">
-  <!-- Page metadata, stylesheets and scripts -->
-  <head>
+<html lang="en"><!-- Page metadata, stylesheets and scripts --><head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#174c3d">
-    <meta
-      name="description"
-      content="Umai Mart — a konbini-inspired convenience store for everyday shopping. Browse snacks, drinks and everyday essentials in your neighbourhood."
-    >
+    <meta name="description" content="Umai Mart — a konbini-inspired convenience store for everyday shopping. Browse snacks, drinks and everyday essentials in your neighbourhood.">
     <title>Umai Mart — Little store. Big goodness.</title>
     <link rel="icon" href="assets/images/app-icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
     <link rel="stylesheet" href="assets/css/store.css?v=white-pink-black-text-1">
-    <script defer="" src="assets/js/store-config.js?v=catalogue-1"></script>
+    <script defer="" src="assets/js/store-config.js?v=collection-only-1"></script>
     <script defer="" src="assets/js/portal-config.js"></script>
     <script src="assets/js/product-images.js?v=catalogue-1" defer=""></script>
-    <script defer="" src="assets/js/store.js?v=contact-number-2"></script>
+    <script defer="" src="assets/js/store.js?v=collection-only-1"></script>
     <link rel="stylesheet" href="assets/css/tuck-truck.css?v=white-pink-black-text-1">
     <script defer="" src="assets/js/tuck-truck.js?v=snackin-wagon-1"></script>
     <link rel="stylesheet" href="assets/css/pink-theme.css?v=portal-menu-fix-2">
@@ -29,31 +24,19 @@
     </div>
     <header class="site-header">
       <a class="brand" href="index.html" aria-label="Umai Mart home">
-        <img
-          src="assets/images/umai-logo.svg?v=white-pink-2"
-          width="210"
-          height="63"
-          alt="Umai Mart — Little store. Big goodness."
-        >
+        <img src="assets/images/umai-logo.svg?v=white-pink-2" width="210" height="63" alt="Umai Mart — Little store. Big goodness.">
       </a>
       <!-- Main navigation -->
       <nav id="main-nav" aria-label="Main navigation">
         <a href="#shop">The shelves</a>
         <a href="#about">Our little store</a>
         <a href="#visit">Find us</a>
-        <a href="delivery-faq.html">Delivery FAQ</a>
+        <a href="delivery-faq.html">Collection FAQ</a>
       </nav>
       <div class="header-actions">
-        <a class="basket-button header-portal-button" href="portal.html">Delivery portal</a>
+        <a class="basket-button header-portal-button" href="portal.html">Collection portal</a>
         <button class="basket-button" id="open-basket" type="button" aria-haspopup="dialog">Your basket <span id="basket-count">0</span></button>
-        <button
-          class="menu-button"
-          id="menu-toggle"
-          type="button"
-          aria-expanded="false"
-          aria-controls="main-nav"
-          aria-label="Open navigation"
-        >☰</button>
+        <button class="menu-button" id="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open navigation">☰</button>
       </div>
     </header>
     <!-- Snackin' Wagon location banner -->
@@ -70,12 +53,7 @@
           <p class="hero-footnote">うまいマート <span aria-hidden="true">/</span> A little store with a lot of good stuff.</p>
         </div>
         <figure class="hero-art">
-          <img
-            src="assets/images/store-haul.svg?v=white-pink-2"
-            width="850"
-            height="800"
-            alt="Illustrated Umai Mart shopping bag with peach tea, onigiri, nori chips and melon soda."
-          >
+          <img src="assets/images/store-haul.svg?v=white-pink-2" width="850" height="800" alt="Illustrated Umai Mart shopping bag with peach tea, onigiri, nori chips and melon soda.">
         </figure>
       </section>
       <div class="ticker" aria-label="Ready to eat, snacks, drinks and everyday essentials">
@@ -106,7 +84,7 @@
           </div>
           <span id="sample-label" class="sample-label">SAMPLE MENU · $</span>
         </div>
-        <p class="menu-notice" id="menu-notice">This is a preview range with sample prices. Confirm live prices and availability in the delivery portal.</p>
+        <p class="menu-notice" id="menu-notice">This is a preview range with sample prices. Confirm live prices and availability in the collection portal.</p>
         <div id="product-grid" class="product-grid" aria-live="polite"></div>
         <noscript>
           <p>Enable JavaScript to browse the sample menu and save a basket. No orders are being accepted on this preview.</p>
@@ -129,9 +107,9 @@
       <section id="delivery" class="delivery-section section-wrap" aria-labelledby="delivery-title">
         <div class="delivery-intro">
           <p class="eyebrow">YOUR CORNER STORE, ON THE WAY</p>
-          <h2 id="delivery-title">The good stuff.<br><span>To your doorstep.</span></h2>
-          <p id="delivery-note">Sign in to place a delivery order, track its progress or book a parcel to leave at Umai Mart for collection.</p>
-          <a class="button primary" href="portal.html">Delivery portal <span aria-hidden="true">↗</span></a>
+          <h2 id="delivery-title">The good stuff.<br><span>Ready when you arrive.</span></h2>
+          <p id="delivery-note">Order your favourites in the collection portal, choose a collection time, and wait for Ready for collection before travelling. You can also book a parcel to leave at Umai Mart for collection.</p>
+          <a class="button primary" href="portal.html">Collection portal <span aria-hidden="true">↗</span></a>
           <p class="quiet-note">Your basket stays in this browser until you confirm the order in the portal. Umai Mart can also hold a parcel for a named recipient to collect.</p>
         </div>
         <ol class="delivery-steps">
@@ -145,15 +123,15 @@
           <li>
             <span class="step-number">02</span>
             <div>
-              <h3>A place for your delivery.</h3>
-              <p>Sign in to the delivery portal and provide your  delivery details.</p>
+              <h3>Choose your collection time.</h3>
+              <p>Sign in to the collection portal, build your order and choose when you would like to collect.</p>
             </div>
           </li>
           <li>
             <span class="step-number">03</span>
             <div>
-              <h3>From our store to your door.</h3>
-              <p>Track your order and message the Umai team through your delivery portal.</p>
+              <h3>Ready for your arrival.</h3>
+              <p>Wait until your order is marked Ready for collection, then visit Umai Mart with your collection code.</p>
             </div>
           </li>
         </ol>
@@ -181,13 +159,7 @@
           <div>
             <p class="eyebrow">GET IN TOUCH</p>
             <h3>Let’s talk good stuff.</h3>
-            <button
-              class="text-link"
-              id="copy-phone"
-              type="button"
-              data-phone="8356439887"
-              aria-label="Copy phone number 8356439887"
-            >8356439887</button>
+            <button class="text-link" id="copy-phone" type="button" data-phone="8356439887" aria-label="Copy phone number 8356439887">8356439887</button>
           </div>
         </div>
       </section>
@@ -198,25 +170,18 @@
         <p>Little store.<br>Big goodness.</p>
         <div>
           <a href="#shop">Browse the shelves</a>
-          <a href="portal.html">Delivery portal</a>
+          <a href="portal.html">Collection portal</a>
           <a href="#visit">Find us</a>
         </div>
       </div>
       <div class="footer-bottom">
         <span>Umai Mart · Little store. Big goodness.</span>
-        <span>All prices in dollars. Delivery and parcel collection.</span>
+        <span>All prices in dollars. Click and collect and parcel collection.</span>
       </div>
     </footer>
     <!-- Basket dialog -->
     <div id="basket-overlay" class="basket-overlay" hidden="">
-      <section
-        id="basket-dialog"
-        class="basket-dialog"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="basket-title"
-        tabindex="-1"
-      >
+      <section id="basket-dialog" class="basket-dialog" role="dialog" aria-modal="true" aria-labelledby="basket-title" tabindex="-1">
         <div class="basket-heading">
           <div>
             <p class="eyebrow">A LITTLE HAUL</p>
@@ -230,14 +195,15 @@
             <span>Items subtotal</span>
             <strong id="basket-subtotal">$0</strong>
           </div>
-          <p>Estimated items subtotal. Confirm live prices and delivery fees in the portal.</p>
+          <p>Estimated items subtotal. Confirm live prices and availability in the portal.</p>
           <button class="button primary" id="copy-basket" type="button">Copy shopping list</button>
-          <a class="button secondary" href="portal.html">Delivery portal <span aria-hidden="true">→</span></a>
+          <a class="button secondary" href="portal.html">Collection portal <span aria-hidden="true">→</span></a>
           <p class="quiet-note">Your basket is a saved shopping list. Sign in and confirm in the portal to place an order.</p>
         </div>
       </section>
     </div>
     <!-- Toast notifications -->
     <div id="toast" class="store-toast" role="status" aria-live="polite" aria-atomic="true"></div>
-  </body>
-</html>
+  
+
+</body></html>
